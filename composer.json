@@ -24,7 +24,7 @@
 		"icanboogie/bind-view": "^7.0",
 		"icanboogie/console": "^7.0",
 		"icanboogie/icanboogie": "^7.0",
-		"icanboogie/module": "^7.0",
+		"icanboogie/module": "dev-7.0-trimming",
 		"icanboogie/render-engine-markdown": "^7.0",
 		"olvlvl/composer-attribute-collector": "^2.1"
 	},

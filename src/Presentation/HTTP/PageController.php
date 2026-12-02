@@ -3,43 +3,44 @@
 namespace App\Presentation\HTTP;
 
 use App\Application\Markdown;
-use ICanBoogie\Binding\Routing\Attribute\Get;
-use ICanBoogie\Routing\Controller\ActionTrait;
-use ICanBoogie\Routing\ControllerAbstract;
-use ICanBoogie\View\RenderTrait;
+use ICanBoogie\HTTP\Request;
+use ICanBoogie\HTTP\Response;
+use ICanBoogie\Routing\Attribute\Get;
+use ICanBoogie\Routing\Attribute\Name;
+use ICanBoogie\View\ViewConfigurator;
 use ICanBoogie\View\ViewProvider;
 
 use function file_get_contents;
 
-final class PageController extends ControllerAbstract
+/**
+ * The name is the one of the actions (`pages:me`) that the stylesheet relies on, through the class of the body.
+ */
+#[Name('pages')]
+final readonly class PageController
 {
-	/**
-	 * @uses me
-	 */
-	use ActionTrait;
-	use RenderTrait;
-
-    private const PAGES = "content/pages";
+	private const PAGES = "content/pages";
 
 	public function __construct(
-		private readonly ViewProvider $view_provider,
-		private readonly Markdown $markdown
+		private ViewProvider $view_provider,
+		private Markdown $markdown
 	) {
 	}
 
 	#[Get("/resume.html")]
-	private function me(): void
+	public function me(Request $request): Response
 	{
-		$content = $this->render_markdown(self::PAGES . '/resume.md');
+		$view = $this->view_provider->view(
+			$this,
+			content: $this->render_markdown(self::PAGES . '/resume.md'),
+			locals: [
+				'page_title' => "Olivier Laviale",
+				'document_title' => "Olivier Laviale, Staff Engineer",
+				'nav_link' => 'resume',
+			],
+			configure: fn(ViewConfigurator $view) => $view->template('page/show'),
+		);
 
-		$this->response->headers->cache_control = 'public';
-		$this->response->expires = '+3 hour';
-
-		$this->render($content, template: 'page/show', locals: [
-			'page_title' => "Olivier Laviale",
-            'document_title' => "Olivier Laviale, Staff Engineer",
-            'nav_link' => 'resume',
-		]);
+		return CachedResponse::from($view, $request);
 	}
 
 	private function render_markdown(string $filename): string

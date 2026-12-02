@@ -1,9 +1,9 @@
 <?php
 
 use App\Modules\Articles\Article;
-use ICanBoogie\Binding\ActiveRecord\ConfigBuilder;
+use ICanBoogie\ActiveRecord\Config;
+use ICanBoogie\ActiveRecord\ConfigBuilder;
 
 return fn(ConfigBuilder $config) => $config
-	->use_attributes()
-	->add_connection(ConfigBuilder::DEFAULT_CONNECTION_ID, 'sqlite:var/db.sqlite')
+	->add_connection(Config::DEFAULT_CONNECTION_ID, 'sqlite:var/db.sqlite')
 	->add_record(Article::class);

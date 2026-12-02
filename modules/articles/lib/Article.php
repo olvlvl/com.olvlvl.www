@@ -14,9 +14,14 @@ use ICanBoogie\ActiveRecord\Schema\Serial;
 use ICanBoogie\ActiveRecord\Schema\Text;
 use ICanBoogie\Binding\Routing\Prototype\UrlTrait;
 use ICanBoogie\DateTime;
+use ICanBoogie\Routing\Attribute\Name;
 
 use function strip_tags;
 
+/**
+ * The name makes the URLs of an article use the actions of `ArticleController`, which is named `articles`.
+ */
+#[Name('articles')]
 #[Index('visibility')]
 #[Index('is_highlighted')]
 class Article extends ActiveRecord

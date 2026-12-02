@@ -2,11 +2,12 @@
 
 namespace App\Modules\Articles\Listener;
 
+use App\Modules\Articles\Article;
 use App\Modules\Articles\ArticleSynchronizer;
+use ICanBoogie\ActiveRecord\Model;
+use ICanBoogie\Binding\ActiveRecord\Record;
 use ICanBoogie\Event\Listener;
 use ICanBoogie\HTTP\Responder\WithEvent\BeforeRespondEvent;
-use ICanBoogie\Module\ModuleInstaller;
-use ICanBoogie\Module\ModuleInstaller\ModuleInstallFailed;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 use function file_exists;
@@ -20,13 +21,11 @@ final readonly class SynchronizeOnTheFly
 		#[Autowire(param: 'database_location')]
 		private string $database_location,
 		private ArticleSynchronizer $synchronizer,
-		private ModuleInstaller $module_installer,
+		#[Record(Article::class)]
+		private Model $model,
 	) {
 	}
 
-	/**
-	 * @throws ModuleInstallFailed
-	 */
 	#[Listener]
 	public function __invoke(BeforeRespondEvent $event): void
 	{
@@ -35,7 +34,7 @@ final readonly class SynchronizeOnTheFly
 		}
 
 		if (!$database_exists) {
-			$this->module_installer->install_all();
+			$this->model->install();
 		}
 
 		$this->synchronizer->synchronize();

@@ -88,7 +88,7 @@ final class AppendStats
 				sprintf("%08.03f", ($record->time - $zero) * 1000),
 				sprintf("%08.03f", $record->duration * 1000),
 				$record->type,
-				CallableDisplayName::from($record->hook),
+				CallableDisplayName::from($record->listener),
 			];
 
 			$total_time += $record->duration;

@@ -6,7 +6,7 @@ use Exception;
 use ICanBoogie\Event\Listener;
 use ICanBoogie\HTTP\RecoverEvent;
 use ICanBoogie\HTTP\Response;
-use ICanBoogie\HTTP\ResponseStatus;
+use ICanBoogie\HTTP\Status;
 use ICanBoogie\Render\Renderer;
 use ICanBoogie\Render\RenderOptions;
 use Throwable;
@@ -25,7 +25,7 @@ final readonly class RecoverThrowableListener
 			$code = $sender->getCode();
 
 			if ($code < 100 || $code >= 600) {
-				$code = ResponseStatus::STATUS_INTERNAL_SERVER_ERROR;
+				$code = Status::INTERNAL_SERVER_ERROR;
 			}
 
 			$event->response = new Response($this->render_exception($sender), $code);

@@ -1,6 +1,6 @@
 <?php
 
-use ICanBoogie\Binding\Event\ConfigBuilder;
+use ICanBoogie\Event\ConfigBuilder;
 
 return fn(ConfigBuilder $config) => $config
-	->use_attributes();
+	->enable_discovery();

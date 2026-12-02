@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c17ef665545c8f035c57cdd14d205327",
+    "content-hash": "799c839bc50841ed0b0701b9ba345976",
     "packages": [
         {
             "name": "composer/class-map-generator",
@@ -211,16 +211,16 @@
         },
         {
             "name": "icanboogie/accessor",
-            "version": "6.0.x-dev",
+            "version": "dev-6.0-types",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Accessor.git",
-                "reference": "039d34cf6ac2f034e1762c461faf3c6aacdcf442"
+                "reference": "5b809090e9792b4c25f8466d00fea02990d03397"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Accessor/zipball/039d34cf6ac2f034e1762c461faf3c6aacdcf442",
-                "reference": "039d34cf6ac2f034e1762c461faf3c6aacdcf442",
+                "url": "https://api.github.com/repos/ICanBoogie/Accessor/zipball/5b809090e9792b4c25f8466d00fea02990d03397",
+                "reference": "5b809090e9792b4c25f8466d00fea02990d03397",
                 "shasum": ""
             },
             "require": {
@@ -260,7 +260,7 @@
                 "issues": "https://github.com/ICanBoogie/Accessor/issues",
                 "source": "https://github.com/ICanBoogie/Accessor"
             },
-            "time": "2023-10-03T20:58:05+00:00"
+            "time": "2024-12-01T18:40:21+00:00"
         },
         {
             "name": "icanboogie/activerecord",
@@ -268,29 +268,43 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/ActiveRecord.git",
-                "reference": "96ad93499d7a63031481ea29af5e055af7fd662f"
+                "reference": "a07272065a90bf9a0c190e2a3c7b67bff9e60ea8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/ActiveRecord/zipball/96ad93499d7a63031481ea29af5e055af7fd662f",
-                "reference": "96ad93499d7a63031481ea29af5e055af7fd662f",
+                "url": "https://api.github.com/repos/ICanBoogie/ActiveRecord/zipball/a07272065a90bf9a0c190e2a3c7b67bff9e60ea8",
+                "reference": "a07272065a90bf9a0c190e2a3c7b67bff9e60ea8",
                 "shasum": ""
             },
             "require": {
                 "ext-pdo": "*",
-                "icanboogie/common": "^6.0",
+                "icanboogie/config": "^7.0",
                 "icanboogie/datetime": "^3.0",
-                "icanboogie/inflector": "^3.0",
-                "icanboogie/prototype": "^6.0",
+                "icanboogie/inflector": "^4.0",
+                "icanboogie/prototype": "^7.0",
                 "icanboogie/validate": "^6.0",
                 "php": ">=8.4"
             },
             "require-dev": {
                 "ext-pdo_mysql": "*",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "ext-pdo_pgsql": "*",
+                "olvlvl/composer-attribute-collector": "^3.0",
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "suggest": {
+                "olvlvl/composer-attribute-collector": "Required by ConfigBuilder::enable_discovery() to discover records"
+            },
+            "default-branch": true,
             "type": "library",
+            "extra": {
+                "composer-attribute-collector": {
+                    "include": [
+                        "lib",
+                        "tests/Acme/Discovery"
+                    ]
+                }
+            },
             "autoload": {
                 "files": [
                     "helpers.php"
@@ -302,7 +316,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -323,7 +337,7 @@
                 "issues": "https://github.com/ICanBoogie/ActiveRecord/issues",
                 "source": "https://github.com/ICanBoogie/ActiveRecord"
             },
-            "time": "2025-05-29T07:28:16+00:00"
+            "time": "2026-12-02T14:35:37+00:00"
         },
         {
             "name": "icanboogie/autoconfig",
@@ -331,12 +345,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Autoconfig.git",
-                "reference": "9196ac04abb31c10e6fe1777915620380431b8d5"
+                "reference": "3072de052c60c086ba28d21eb017db5c49724f53"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Autoconfig/zipball/9196ac04abb31c10e6fe1777915620380431b8d5",
-                "reference": "9196ac04abb31c10e6fe1777915620380431b8d5",
+                "url": "https://api.github.com/repos/ICanBoogie/Autoconfig/zipball/3072de052c60c086ba28d21eb017db5c49724f53",
+                "reference": "3072de052c60c086ba28d21eb017db5c49724f53",
                 "shasum": ""
             },
             "require": {
@@ -346,9 +360,10 @@
             },
             "require-dev": {
                 "composer/composer": "^2.8",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "type": "composer-plugin",
             "extra": {
                 "class": "ICanBoogie\\Autoconfig\\Composer\\Plugin"
@@ -360,7 +375,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -376,7 +391,7 @@
                 "issues": "https://github.com/ICanBoogie/Autoconfig/issues",
                 "source": "https://github.com/ICanBoogie/Autoconfig"
             },
-            "time": "2024-11-29T14:23:26+00:00"
+            "time": "2026-11-29T18:38:32+00:00"
         },
         {
             "name": "icanboogie/bind-activerecord",
@@ -384,12 +399,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/bind-activerecord.git",
-                "reference": "03c62a0eecbca0f0cbba8d4f5a6599e213f5fef0"
+                "reference": "7adf5598cfe7267ca9853d9045824e6b6946cd5d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/bind-activerecord/zipball/03c62a0eecbca0f0cbba8d4f5a6599e213f5fef0",
-                "reference": "03c62a0eecbca0f0cbba8d4f5a6599e213f5fef0",
+                "url": "https://api.github.com/repos/ICanBoogie/bind-activerecord/zipball/7adf5598cfe7267ca9853d9045824e6b6946cd5d",
+                "reference": "7adf5598cfe7267ca9853d9045824e6b6946cd5d",
                 "shasum": ""
             },
             "require": {
@@ -398,15 +413,17 @@
                 "php": ">=8.4"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "icanboogie": {
+                    "autoboot": "ICanBoogie\\Binding\\ActiveRecord\\Boot::boot",
                     "config-path": "config",
                     "config-constructor": {
-                        "ICanBoogie\\ActiveRecord\\Config": "ICanBoogie\\Binding\\ActiveRecord\\ConfigBuilder"
+                        "ICanBoogie\\ActiveRecord\\Config": "ICanBoogie\\ActiveRecord\\ConfigBuilder"
                     }
                 }
             },
@@ -417,7 +434,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -433,7 +450,7 @@
                 "issues": "https://github.com/ICanBoogie/bind-activerecord/issues",
                 "source": "https://github.com/ICanBoogie/bind-activerecord"
             },
-            "time": "2025-01-11T10:47:47+00:00"
+            "time": "2026-11-30T17:23:49+00:00"
         },
         {
             "name": "icanboogie/bind-event",
@@ -441,12 +458,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/bind-event.git",
-                "reference": "123264b0740281ed215786bf391c7149ad9ca4c7"
+                "reference": "33827147e5fedfb11efd3e4c0e0df7c51cad4e91"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/bind-event/zipball/123264b0740281ed215786bf391c7149ad9ca4c7",
-                "reference": "123264b0740281ed215786bf391c7149ad9ca4c7",
+                "url": "https://api.github.com/repos/ICanBoogie/bind-event/zipball/33827147e5fedfb11efd3e4c0e0df7c51cad4e91",
+                "reference": "33827147e5fedfb11efd3e4c0e0df7c51cad4e91",
                 "shasum": ""
             },
             "require": {
@@ -455,15 +472,16 @@
                 "php": ">=8.4"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "icanboogie": {
                     "config-path": "config",
                     "config-constructor": {
-                        "ICanBoogie\\Event\\Config": "ICanBoogie\\Binding\\Event\\ConfigBuilder"
+                        "ICanBoogie\\Event\\Config": "ICanBoogie\\Event\\ConfigBuilder"
                     }
                 }
             },
@@ -494,7 +512,7 @@
                 "issues": "https://github.com/ICanBoogie/bind-event/issues",
                 "source": "https://github.com/ICanBoogie/bind-event"
             },
-            "time": "2024-11-29T14:07:05+00:00"
+            "time": "2026-10-18T12:29:27+00:00"
         },
         {
             "name": "icanboogie/bind-http",
@@ -502,12 +520,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/bind-http.git",
-                "reference": "111fb961687d4f7385a08c7e0acce557c91fdaef"
+                "reference": "69b08cee2b4677d881f73013cfba5b730c2b7ca9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/bind-http/zipball/111fb961687d4f7385a08c7e0acce557c91fdaef",
-                "reference": "111fb961687d4f7385a08c7e0acce557c91fdaef",
+                "url": "https://api.github.com/repos/ICanBoogie/bind-http/zipball/69b08cee2b4677d881f73013cfba5b730c2b7ca9",
+                "reference": "69b08cee2b4677d881f73013cfba5b730c2b7ca9",
                 "shasum": ""
             },
             "require": {
@@ -516,23 +534,19 @@
                 "php": ">=8.4"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "icanboogie": {
                     "config-path": "config"
                 }
             },
-            "autoload": {
-                "psr-4": {
-                    "ICanBoogie\\Binding\\HTTP\\": "lib/"
-                }
-            },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -548,7 +562,7 @@
                 "issues": "https://github.com/ICanBoogie/bind-http/issues",
                 "source": "https://github.com/ICanBoogie/bind-http"
             },
-            "time": "2024-11-29T15:07:46+00:00"
+            "time": "2026-10-14T12:09:33+00:00"
         },
         {
             "name": "icanboogie/bind-prototype",
@@ -556,30 +570,32 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/bind-prototype.git",
-                "reference": "8b6643d010491ee14753cfd3e2458a95eb601333"
+                "reference": "3ed092ba2b1688b04164dec46142b9479b830e82"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/bind-prototype/zipball/8b6643d010491ee14753cfd3e2458a95eb601333",
-                "reference": "8b6643d010491ee14753cfd3e2458a95eb601333",
+                "url": "https://api.github.com/repos/ICanBoogie/bind-prototype/zipball/3ed092ba2b1688b04164dec46142b9479b830e82",
+                "reference": "3ed092ba2b1688b04164dec46142b9479b830e82",
                 "shasum": ""
             },
             "require": {
                 "icanboogie/icanboogie": "^7.0",
-                "icanboogie/prototype": "^6.0",
+                "icanboogie/prototype": "^7.0",
                 "php": ">=8.4"
             },
             "require-dev": {
                 "icanboogie/console": "^7.0",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "icanboogie": {
+                    "autoboot": "ICanBoogie\\Binding\\Prototype\\Boot::boot",
                     "config-path": "config",
                     "config-constructor": {
-                        "ICanBoogie\\Prototype\\Config": "ICanBoogie\\Binding\\Prototype\\ConfigBuilder"
+                        "ICanBoogie\\Prototype\\Config": "ICanBoogie\\Prototype\\ConfigBuilder"
                     }
                 }
             },
@@ -590,7 +606,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -610,7 +626,7 @@
                 "issues": "https://github.com/ICanBoogie/bind-prototype/issues",
                 "source": "https://github.com/ICanBoogie/bind-prototype"
             },
-            "time": "2024-11-29T15:38:18+00:00"
+            "time": "2026-11-29T18:38:32+00:00"
         },
         {
             "name": "icanboogie/bind-render",
@@ -672,32 +688,33 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/bind-routing.git",
-                "reference": "c6b42e2f5ccb965e3f014869731c8c754e9bb5cb"
+                "reference": "d90682a3706c6b68c43104433cac4222feb7a8a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/bind-routing/zipball/c6b42e2f5ccb965e3f014869731c8c754e9bb5cb",
-                "reference": "c6b42e2f5ccb965e3f014869731c8c754e9bb5cb",
+                "url": "https://api.github.com/repos/ICanBoogie/bind-routing/zipball/d90682a3706c6b68c43104433cac4222feb7a8a0",
+                "reference": "d90682a3706c6b68c43104433cac4222feb7a8a0",
                 "shasum": ""
             },
             "require": {
                 "icanboogie/icanboogie": "^7.0",
-                "icanboogie/inflector": "^3.0",
                 "icanboogie/routing": "^7.0",
                 "php": ">=8.4"
             },
             "require-dev": {
+                "composer/pcre": "^3.2",
                 "icanboogie/console": "^7.0",
-                "olvlvl/composer-attribute-collector": "^2.1",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "olvlvl/composer-attribute-collector": "^3.0",
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "icanboogie": {
                     "config-path": "config",
                     "config-constructor": {
-                        "ICanBoogie\\Routing\\RouteProvider": "ICanBoogie\\Binding\\Routing\\ConfigBuilder"
+                        "ICanBoogie\\Routing\\Config": "ICanBoogie\\Routing\\ConfigBuilder"
                     }
                 },
                 "composer-attribute-collector": {
@@ -713,7 +730,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -733,7 +750,7 @@
                 "issues": "https://github.com/ICanBoogie/bind-routing/issues",
                 "source": "https://github.com/ICanBoogie/bind-routing"
             },
-            "time": "2024-11-29T15:50:07+00:00"
+            "time": "2026-11-30T13:34:21+00:00"
         },
         {
             "name": "icanboogie/bind-symfony-dependency-injection",
@@ -741,24 +758,24 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/bind-symfony-dependency-injection.git",
-                "reference": "86a6303b64dfeea512c44a68ac9a5e86566fe2cf"
+                "reference": "2942dd96af9323bc9bb19d765c3e6cf79940d2df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/bind-symfony-dependency-injection/zipball/86a6303b64dfeea512c44a68ac9a5e86566fe2cf",
-                "reference": "86a6303b64dfeea512c44a68ac9a5e86566fe2cf",
+                "url": "https://api.github.com/repos/ICanBoogie/bind-symfony-dependency-injection/zipball/2942dd96af9323bc9bb19d765c3e6cf79940d2df",
+                "reference": "2942dd96af9323bc9bb19d765c3e6cf79940d2df",
                 "shasum": ""
             },
             "require": {
                 "icanboogie/icanboogie": "^7.0",
-                "olvlvl/symfony-dependency-injection-proxy": "^6.0",
                 "php": ">=8.4",
                 "symfony/config": "^7.0",
+                "symfony/dependency-injection": "^7.3",
                 "symfony/yaml": "^7.0"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
             "type": "library",
             "extra": {
@@ -776,7 +793,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -796,7 +813,7 @@
                 "issues": "https://github.com/ICanBoogie/bind-symfony-dependency-injection/issues",
                 "source": "https://github.com/ICanBoogie/bind-symfony-dependency-injection"
             },
-            "time": "2024-11-29T16:03:27+00:00"
+            "time": "2026-11-29T18:46:35+00:00"
         },
         {
             "name": "icanboogie/bind-view",
@@ -804,12 +821,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/bind-view.git",
-                "reference": "470377b64a71d5c26490e3efe564f4daadd9b851"
+                "reference": "34a6f759adb53b9da4cae7033e17866cc3bca71e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/bind-view/zipball/470377b64a71d5c26490e3efe564f4daadd9b851",
-                "reference": "470377b64a71d5c26490e3efe564f4daadd9b851",
+                "url": "https://api.github.com/repos/ICanBoogie/bind-view/zipball/34a6f759adb53b9da4cae7033e17866cc3bca71e",
+                "reference": "34a6f759adb53b9da4cae7033e17866cc3bca71e",
                 "shasum": ""
             },
             "require": {
@@ -819,9 +836,10 @@
                 "php": ">=8.4"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^11.5"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "icanboogie": {
@@ -846,7 +864,7 @@
                 "issues": "https://github.com/ICanBoogie/bind-view/issues",
                 "source": "https://github.com/ICanBoogie/bind-view"
             },
-            "time": "2025-01-11T11:16:15+00:00"
+            "time": "2026-10-14T11:30:04+00:00"
         },
         {
             "name": "icanboogie/common",
@@ -909,22 +927,26 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Config.git",
-                "reference": "ae58ff97ed7418624f3c0fdc680d794613c36560"
+                "reference": "1f6b213d6ddf0b2e825d3af79d525411fde9d7af"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Config/zipball/ae58ff97ed7418624f3c0fdc680d794613c36560",
-                "reference": "ae58ff97ed7418624f3c0fdc680d794613c36560",
+                "url": "https://api.github.com/repos/ICanBoogie/Config/zipball/1f6b213d6ddf0b2e825d3af79d525411fde9d7af",
+                "reference": "1f6b213d6ddf0b2e825d3af79d525411fde9d7af",
                 "shasum": ""
             },
             "require": {
-                "icanboogie/storage": "^6.0",
                 "php": ">=8.4"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "icanboogie/storage": "^6.0",
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "suggest": {
+                "icanboogie/storage": "To cache configurations with CachedConfigProvider."
+            },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -952,7 +974,7 @@
                 "issues": "https://github.com/ICanBoogie/Config/issues",
                 "source": "https://github.com/ICanBoogie/Config"
             },
-            "time": "2024-11-29T14:31:53+00:00"
+            "time": "2026-10-21T17:19:46+00:00"
         },
         {
             "name": "icanboogie/console",
@@ -960,12 +982,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Console.git",
-                "reference": "ff0d8fc4a670178133731b7c6466fe5d7275351a"
+                "reference": "9e172c11dc8a7c184c83f9651306253a89c3a51d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Console/zipball/ff0d8fc4a670178133731b7c6466fe5d7275351a",
-                "reference": "ff0d8fc4a670178133731b7c6466fe5d7275351a",
+                "url": "https://api.github.com/repos/ICanBoogie/Console/zipball/9e172c11dc8a7c184c83f9651306253a89c3a51d",
+                "reference": "9e172c11dc8a7c184c83f9651306253a89c3a51d",
                 "shasum": ""
             },
             "require": {
@@ -974,8 +996,10 @@
                 "symfony/console": "^7.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "bin": [
                 "icanboogie"
             ],
@@ -992,7 +1016,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -1008,7 +1032,7 @@
                 "issues": "https://github.com/ICanBoogie/Console/issues",
                 "source": "https://github.com/ICanBoogie/Console"
             },
-            "time": "2024-11-29T15:44:39+00:00"
+            "time": "2026-10-14T13:32:43+00:00"
         },
         {
             "name": "icanboogie/datetime",
@@ -1063,84 +1087,37 @@
             "time": "2025-05-26T23:34:21+00:00"
         },
         {
-            "name": "icanboogie/errors",
-            "version": "6.0.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ICanBoogie/Errors.git",
-                "reference": "b737f6a2ca20a9d50a5dcfe2b41b7dc39cdfc402"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Errors/zipball/b737f6a2ca20a9d50a5dcfe2b41b7dc39cdfc402",
-                "reference": "b737f6a2ca20a9d50a5dcfe2b41b7dc39cdfc402",
-                "shasum": ""
-            },
-            "require": {
-                "icanboogie/common": "^6.0",
-                "php": ">=8.1"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^1.9",
-                "phpunit/phpunit": "^10.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "ICanBoogie\\": "lib"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Olivier Laviale",
-                    "email": "olivier.laviale@gmail.com",
-                    "homepage": "https://olvlvl.com/",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Collects and render errors",
-            "homepage": "https://icanboogie.org/",
-            "keywords": [
-                "errors"
-            ],
-            "support": {
-                "issues": "https://github.com/ICanBoogie/Errors/issues",
-                "source": "https://github.com/ICanBoogie/Errors"
-            },
-            "time": "2023-02-16T00:55:24+00:00"
-        },
-        {
             "name": "icanboogie/event",
             "version": "7.0.x-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Event.git",
-                "reference": "67a00e882e585c5d42c8309a97351651156188e2"
+                "reference": "3ebd0d79a31b1824b247b3a1225a81a829d48db2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Event/zipball/67a00e882e585c5d42c8309a97351651156188e2",
-                "reference": "67a00e882e585c5d42c8309a97351651156188e2",
+                "url": "https://api.github.com/repos/ICanBoogie/Event/zipball/3ebd0d79a31b1824b247b3a1225a81a829d48db2",
+                "reference": "3ebd0d79a31b1824b247b3a1225a81a829d48db2",
                 "shasum": ""
             },
             "require": {
+                "icanboogie/config": "^7.0",
                 "php": ">=8.4"
             },
             "require-dev": {
+                "composer/pcre": "^3.2",
                 "icanboogie/service": "dev-master",
-                "olvlvl/composer-attribute-collector": "^2.0",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^12.1"
+                "olvlvl/composer-attribute-collector": "^3.0",
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4",
+                "symfony/finder": "^7.0"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "composer-attribute-collector": {
                     "include": [
-                        "tests"
+                        "tests/Discovery"
                     ]
                 }
             },
@@ -1173,7 +1150,7 @@
                 "issues": "https://github.com/ICanBoogie/Event/issues",
                 "source": "https://github.com/ICanBoogie/Event"
             },
-            "time": "2025-04-08T06:09:43+00:00"
+            "time": "2026-10-15T06:37:54+00:00"
         },
         {
             "name": "icanboogie/http",
@@ -1181,17 +1158,17 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/HTTP.git",
-                "reference": "efdde2210a82d6150e30e74b1a8ab2b788a1d4b5"
+                "reference": "51381cbab1302e08f6ff578c671ff13750ee49eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/HTTP/zipball/efdde2210a82d6150e30e74b1a8ab2b788a1d4b5",
-                "reference": "efdde2210a82d6150e30e74b1a8ab2b788a1d4b5",
+                "url": "https://api.github.com/repos/ICanBoogie/HTTP/zipball/51381cbab1302e08f6ff578c671ff13750ee49eb",
+                "reference": "51381cbab1302e08f6ff578c671ff13750ee49eb",
                 "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
-                "icanboogie/accessor": "^6.0",
+                "icanboogie/common": "^6.0",
                 "icanboogie/event": "^7.0",
                 "php": ">=8.4"
             },
@@ -1199,9 +1176,13 @@
                 "ext-fileinfo": "*",
                 "ext-gd": "*",
                 "icanboogie/datetime": "^3.0",
-                "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "11.4.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "suggest": {
+                "ext-fileinfo": "Required by FileResponse to guess the MIME type of files"
+            },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -1232,7 +1213,7 @@
                 "issues": "https://github.com/ICanBoogie/HTTP/issues",
                 "source": "https://github.com/ICanBoogie/HTTP"
             },
-            "time": "2025-01-14T11:19:04+00:00"
+            "time": "2026-12-02T09:29:04+00:00"
         },
         {
             "name": "icanboogie/icanboogie",
@@ -1240,12 +1221,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/ICanBoogie.git",
-                "reference": "c84bab47ae339c18bce98264c7a500a9a644bbea"
+                "reference": "d990704b75f4424cd70da6235bf1a27a244d4a2b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/ICanBoogie/zipball/c84bab47ae339c18bce98264c7a500a9a644bbea",
-                "reference": "c84bab47ae339c18bce98264c7a500a9a644bbea",
+                "url": "https://api.github.com/repos/ICanBoogie/ICanBoogie/zipball/d990704b75f4424cd70da6235bf1a27a244d4a2b",
+                "reference": "d990704b75f4424cd70da6235bf1a27a244d4a2b",
                 "shasum": ""
             },
             "require": {
@@ -1253,19 +1234,21 @@
                 "icanboogie/autoconfig": "^7.0",
                 "icanboogie/bind-event": "^7.0",
                 "icanboogie/bind-http": "^7.0",
-                "icanboogie/bind-prototype": "7.0.x-dev",
+                "icanboogie/bind-prototype": "^7.0",
                 "icanboogie/bind-routing": "^7.0",
                 "icanboogie/bind-symfony-dependency-injection": "^7.0",
                 "icanboogie/config": "^7.0",
                 "icanboogie/console": "^7.0",
                 "icanboogie/service": "dev-master",
+                "icanboogie/storage": "^6.0",
                 "php": ">=8.4",
                 "psr/log": "^3.0"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^11.5"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "icanboogie": {
@@ -1304,33 +1287,32 @@
                 "issues": "https://github.com/ICanBoogie/ICanBoogie/issues",
                 "source": "https://github.com/ICanBoogie/ICanBoogie"
             },
-            "time": "2025-01-13T09:12:30+00:00"
+            "time": "2026-11-29T18:46:35+00:00"
         },
         {
             "name": "icanboogie/inflector",
-            "version": "v3.0.2",
+            "version": "v4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Inflector.git",
-                "reference": "7ee931be27e63aa3ab3868cccb9addaa150631f7"
+                "reference": "2b2f50760670b53ae16927ec9fbed648e2435c76"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Inflector/zipball/7ee931be27e63aa3ab3868cccb9addaa150631f7",
-                "reference": "7ee931be27e63aa3ab3868cccb9addaa150631f7",
+                "url": "https://api.github.com/repos/ICanBoogie/Inflector/zipball/2b2f50760670b53ae16927ec9fbed648e2435c76",
+                "reference": "2b2f50760670b53ae16927ec9fbed648e2435c76",
                 "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
-                "php": ">=7.1"
+                "php": ">=7.4"
             },
             "conflict": {
                 "icanboogie/common": "<2.0"
             },
             "require-dev": {
-                "icanboogie/common": "^2.1",
-                "phpstan/phpstan": "^1.4|^2.0",
-                "phpunit/phpunit": "^7.5.20|^11.4"
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^9.6.34|^11.4"
             },
             "type": "library",
             "autoload": {
@@ -1365,43 +1347,34 @@
                 "issues": "https://github.com/ICanBoogie/Inflector/issues",
                 "source": "https://github.com/ICanBoogie/Inflector"
             },
-            "time": "2025-06-12T20:57:53+00:00"
+            "time": "2026-02-04T01:12:05+00:00"
         },
         {
             "name": "icanboogie/module",
-            "version": "7.0.x-dev",
+            "version": "dev-7.0-trimming",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Module.git",
-                "reference": "7dc70a746caee55bd59ed0cd60f2a9d836258169"
+                "reference": "dbeba91ad2e12e8727aa64e6d2ba06a3508bf134"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Module/zipball/7dc70a746caee55bd59ed0cd60f2a9d836258169",
-                "reference": "7dc70a746caee55bd59ed0cd60f2a9d836258169",
+                "url": "https://api.github.com/repos/ICanBoogie/Module/zipball/dbeba91ad2e12e8727aa64e6d2ba06a3508bf134",
+                "reference": "dbeba91ad2e12e8727aa64e6d2ba06a3508bf134",
                 "shasum": ""
             },
             "require": {
-                "icanboogie/errors": "^6.0",
-                "icanboogie/event": "^7.0",
                 "icanboogie/icanboogie": "^7.0",
                 "php": ">=8.4"
             },
-            "replace": {
-                "icanboogie/operation": "^5.0"
-            },
             "require-dev": {
                 "composer/composer": "^2.0",
-                "icanboogie/bind-activerecord": "^7.0",
                 "icanboogie/bind-event": "^7.0",
                 "icanboogie/bind-routing": "^7.0",
                 "icanboogie/bind-view": "^7.0",
                 "icanboogie/console": "^7.0",
-                "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^11.5"
-            },
-            "suggest": {
-                "icanboogie/facets": "In order to provide records fetchers to controllers."
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
             "type": "library",
             "extra": {
@@ -1418,14 +1391,11 @@
                 "psr-4": {
                     "ICanBoogie\\": "lib",
                     "ICanBoogie\\Module\\": "lib/Module"
-                },
-                "classmap": [
-                    "lib/Module.php"
-                ]
+                }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -1445,30 +1415,31 @@
                 "issues": "https://github.com/ICanBoogie/Module/issues",
                 "source": "https://github.com/ICanBoogie/Module"
             },
-            "time": "2025-01-13T11:41:55+00:00"
+            "time": "2026-12-02T15:58:57+00:00"
         },
         {
             "name": "icanboogie/prototype",
-            "version": "6.0.x-dev",
+            "version": "7.0.x-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Prototype.git",
-                "reference": "35f868e4c7e74950488cdc5584e93391e1d16d73"
+                "reference": "f2981b3c18f01c7a954f1deaf757367a6ea48fe5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Prototype/zipball/35f868e4c7e74950488cdc5584e93391e1d16d73",
-                "reference": "35f868e4c7e74950488cdc5584e93391e1d16d73",
+                "url": "https://api.github.com/repos/ICanBoogie/Prototype/zipball/f2981b3c18f01c7a954f1deaf757367a6ea48fe5",
+                "reference": "f2981b3c18f01c7a954f1deaf757367a6ea48fe5",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "icanboogie/accessor": "^6.0",
-                "php": ">=8.1"
+                "icanboogie/accessor": "dev-6.0-types",
+                "icanboogie/config": "^7.0",
+                "php": ">=8.4"
             },
             "require-dev": {
-                "phpstan/phpstan": "^1.12",
-                "phpunit/phpunit": "^10.5"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
             "default-branch": true,
             "type": "library",
@@ -1502,7 +1473,7 @@
                 "issues": "https://github.com/ICanBoogie/Prototype/issues",
                 "source": "https://github.com/ICanBoogie/Prototype"
             },
-            "time": "2024-11-16T01:12:25+00:00"
+            "time": "2026-10-15T11:16:45+00:00"
         },
         {
             "name": "icanboogie/render",
@@ -1620,26 +1591,37 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Routing.git",
-                "reference": "a97cf644c884b684a2d6f61a4c1f6aa7e0ad5433"
+                "reference": "897fa4b953f3d7f8eccb84864039258e5f1422e1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Routing/zipball/a97cf644c884b684a2d6f61a4c1f6aa7e0ad5433",
-                "reference": "a97cf644c884b684a2d6f61a4c1f6aa7e0ad5433",
+                "url": "https://api.github.com/repos/ICanBoogie/Routing/zipball/897fa4b953f3d7f8eccb84864039258e5f1422e1",
+                "reference": "897fa4b953f3d7f8eccb84864039258e5f1422e1",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
+                "icanboogie/config": "^7.0",
                 "icanboogie/http": "^7.0",
                 "php": ">=8.4"
             },
             "require-dev": {
-                "olvlvl/phpunit-given": "^11.0",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4",
-                "psr/container": "^2.0"
+                "composer/pcre": "^3.2",
+                "olvlvl/composer-attribute-collector": "^3.0",
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4",
+                "psr/container": "^2.0",
+                "symfony/finder": "^7.0"
             },
+            "default-branch": true,
             "type": "library",
+            "extra": {
+                "composer-attribute-collector": {
+                    "include": [
+                        "tests/Discovery"
+                    ]
+                }
+            },
             "autoload": {
                 "psr-4": {
                     "ICanBoogie\\Routing\\": "lib/"
@@ -1667,7 +1649,7 @@
                 "issues": "https://github.com/ICanBoogie/Routing/issues",
                 "source": "https://github.com/ICanBoogie/Routing"
             },
-            "time": "2024-11-29T13:39:44+00:00"
+            "time": "2026-12-02T09:33:05+00:00"
         },
         {
             "name": "icanboogie/service",
@@ -1727,12 +1709,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/Storage.git",
-                "reference": "24072694d9d9a142a9176497323f2986d747e7e5"
+                "reference": "bee37bd4c81c816234b472d6db20c90b8a088fa0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/Storage/zipball/24072694d9d9a142a9176497323f2986d747e7e5",
-                "reference": "24072694d9d9a142a9176497323f2986d747e7e5",
+                "url": "https://api.github.com/repos/ICanBoogie/Storage/zipball/bee37bd4c81c816234b472d6db20c90b8a088fa0",
+                "reference": "bee37bd4c81c816234b472d6db20c90b8a088fa0",
                 "shasum": ""
             },
             "require": {
@@ -1741,7 +1723,8 @@
             "require-dev": {
                 "ext-apcu": "*",
                 "ext-json": "*",
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^11.4 || ^12.0 || ^13.4"
             },
             "default-branch": true,
             "type": "library",
@@ -1752,7 +1735,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "BSD-3-Clause"
+                "MIT"
             ],
             "authors": [
                 {
@@ -1773,7 +1756,7 @@
                 "issues": "https://github.com/ICanBoogie/Storage/issues",
                 "source": "https://github.com/ICanBoogie/Storage"
             },
-            "time": "2024-11-02T23:37:12+00:00"
+            "time": "2026-10-14T14:07:50+00:00"
         },
         {
             "name": "icanboogie/validate",
@@ -1834,12 +1817,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ICanBoogie/View.git",
-                "reference": "a62c4c5646aaf4ce34c0aa49965e288853193b68"
+                "reference": "ff9d9f6489d7948909c27205b6e90576e69f590f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ICanBoogie/View/zipball/a62c4c5646aaf4ce34c0aa49965e288853193b68",
-                "reference": "a62c4c5646aaf4ce34c0aa49965e288853193b68",
+                "url": "https://api.github.com/repos/ICanBoogie/View/zipball/ff9d9f6489d7948909c27205b6e90576e69f590f",
+                "reference": "ff9d9f6489d7948909c27205b6e90576e69f590f",
                 "shasum": ""
             },
             "require": {
@@ -1850,12 +1833,13 @@
                 "php": ">=8.4"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.4"
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^13.4"
             },
             "suggest": {
                 "icanboogie/bind-view": "Binds the package to ICanBoogie"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -1864,7 +1848,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "BSD-3-Clause"
             ],
             "authors": [
                 {
@@ -1884,7 +1868,7 @@
                 "issues": "https://github.com/ICanBoogie/View/issues",
                 "source": "https://github.com/ICanBoogie/View"
             },
-            "time": "2024-11-29T13:41:26+00:00"
+            "time": "2026-12-01T04:34:54+00:00"
         },
         {
             "name": "olvlvl/composer-attribute-collector",
@@ -1945,61 +1929,6 @@
                 "source": "https://github.com/olvlvl/composer-attribute-collector/tree/v2.1.0"
             },
             "time": "2025-06-18T10:54:44+00:00"
-        },
-        {
-            "name": "olvlvl/symfony-dependency-injection-proxy",
-            "version": "6.0.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/olvlvl/symfony-dependency-injection-proxy.git",
-                "reference": "17d37bc4a78ab52b1998ca354ded3eaad298ea99"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/olvlvl/symfony-dependency-injection-proxy/zipball/17d37bc4a78ab52b1998ca354ded3eaad298ea99",
-                "reference": "17d37bc4a78ab52b1998ca354ded3eaad298ea99",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "php": ">=8.2",
-                "symfony/dependency-injection": "^7.0"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^1.12",
-                "phpunit/phpunit": "^11.4",
-                "symfony/config": "^7.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "olvlvl\\SymfonyDependencyInjectionProxy\\": "lib"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Olivier Laviale",
-                    "email": "olivier.laviale@gmail.com",
-                    "homepage": "https://olvlvl.com/",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Generate super tiny proxies for Symfony's dependency injection",
-            "keywords": [
-                "dependency",
-                "injection",
-                "proxy",
-                "symfony"
-            ],
-            "support": {
-                "issues": "https://github.com/olvlvl/symfony-dependency-injection-proxy/issues",
-                "source": "https://github.com/olvlvl/symfony-dependency-injection-proxy/tree/6.0"
-            },
-            "time": "2024-11-02T22:36:20+00:00"
         },
         {
             "name": "psr/container",
@@ -3099,7 +3028,8 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
-        "erusev/parsedown": 20
+        "erusev/parsedown": 20,
+        "icanboogie/module": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
@@ -3107,5 +3037,5 @@
         "php": ">=8.4"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

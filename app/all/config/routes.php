@@ -1,6 +1,6 @@
 <?php
 
-use ICanBoogie\Binding\Routing\ConfigBuilder;
+use ICanBoogie\Routing\ConfigBuilder;
 
 return fn(ConfigBuilder $config) => $config
-	->use_attributes();
+	->enable_discovery();
