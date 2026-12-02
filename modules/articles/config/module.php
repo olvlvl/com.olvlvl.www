@@ -8,6 +8,6 @@ use function dirname;
 
 return fn(ConfigBuilder $config) => $config
 	->add_module(
-		id: 'articles',
+		id: 'article',
 		path: dirname(__DIR__)
 	);

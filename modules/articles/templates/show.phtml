@@ -28,12 +28,12 @@ use ICanBoogie\View\View;
 	<?= $view->partial('disqus', locals: [ 'article' => $this ]) ?>
 </div> */ ?>
 
-<?= $view->partial('articles/author', $this) ?>
+<?= $view->partial('article/author', $this) ?>
 
 <footer class="article-continue">
 <h5 class="separator"><span>Continue reading</span></h5>
 
 <?php foreach ($continue_reading as $article): ?>
-<?= $view->partial('articles/overview', $article, [ 'muted' => true ]) ?>
+<?= $view->partial('article/overview', $article, [ 'muted' => true ]) ?>
 <?php endforeach; ?>
 </footer>

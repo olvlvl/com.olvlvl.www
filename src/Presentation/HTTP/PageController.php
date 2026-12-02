@@ -6,16 +6,11 @@ use App\Application\Markdown;
 use ICanBoogie\HTTP\Request;
 use ICanBoogie\HTTP\Response;
 use ICanBoogie\Routing\Attribute\Get;
-use ICanBoogie\Routing\Attribute\Name;
 use ICanBoogie\View\ViewConfigurator;
 use ICanBoogie\View\ViewProvider;
 
 use function file_get_contents;
 
-/**
- * The name is the one of the actions (`pages:me`) that the stylesheet relies on, through the class of the body.
- */
-#[Name('pages')]
 final readonly class PageController
 {
 	private const PAGES = "content/pages";

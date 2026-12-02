@@ -34,7 +34,7 @@ final class AlterViewListener
 	{
 		$route = $event->request->context->get(Route::class);
 
-		$slug = trim_prefix(normalize($route->id ?? $route->action), 'pages-');
+		$slug = trim_prefix(normalize($route->id ?? $route->action), 'page-');
 
 		$view = $event->view;
 		$view['body_css'] = 'page-' . $slug;

@@ -11,7 +11,6 @@ use ICanBoogie\HTTP\Request;
 use ICanBoogie\HTTP\Response;
 use ICanBoogie\HTTP\Status;
 use ICanBoogie\Routing\Attribute\Get;
-use ICanBoogie\Routing\Attribute\Name;
 use ICanBoogie\View\ViewConfigurator;
 use ICanBoogie\View\ViewProvider;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -23,10 +22,6 @@ use function reset;
 use function str_replace;
 use function strip_tags;
 
-/**
- * The name is the one of the actions (`articles:show`) that the stylesheet relies on, through the class of the body.
- */
-#[Name('articles')]
 final readonly class ArticleController
 {
 	private const int CONTINUE_READING_COUNT = 3;
@@ -81,7 +76,7 @@ final readonly class ArticleController
 				'document_title' => 'Olivier Laviale, Staff Engineer',
 				'nav_link' => 'highlights',
 			],
-			configure: fn(ViewConfigurator $view) => $view->template('articles/list'),
+			configure: fn(ViewConfigurator $view) => $view->template('article/list'),
 		);
 
 		return CachedResponse::from($view, $request);
