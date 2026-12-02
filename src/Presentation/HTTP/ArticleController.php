@@ -23,7 +23,7 @@ use function strip_tags;
 
 final class ArticleController extends ControllerAbstract
 {
-	private const CONTINUE_READING_COUNT = 3;
+	private const int CONTINUE_READING_COUNT = 3;
 
 	/**
 	 * @uses list

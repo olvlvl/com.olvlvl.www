@@ -3,6 +3,7 @@
 namespace App\Modules\Articles;
 
 use ICanBoogie\ActiveRecord;
+use ICanBoogie\ActiveRecord\Property\DateTimePropertySupport;
 use ICanBoogie\ActiveRecord\Schema\Boolean;
 use ICanBoogie\ActiveRecord\Schema\Character;
 use ICanBoogie\ActiveRecord\Schema\Date;
@@ -12,40 +13,35 @@ use ICanBoogie\ActiveRecord\Schema\Integer;
 use ICanBoogie\ActiveRecord\Schema\Serial;
 use ICanBoogie\ActiveRecord\Schema\Text;
 use ICanBoogie\Binding\Routing\Prototype\UrlTrait;
+use ICanBoogie\DateTime;
 
 use function strip_tags;
 
-/**
- * @property-read string $year
- * @property-read string $month
- * @property-read string $safe_title
- */
 #[Index('visibility')]
 #[Index('is_highlighted')]
 class Article extends ActiveRecord
 {
 	use UrlTrait;
-	use ActiveRecord\Property\DateProperty;
 
 	/**
 	 * The article is discarded and not visible.
 	 */
-	public const VISIBILITY_NONE = 0;
+	public const int VISIBILITY_NONE = 0;
 
 	/**
 	 * The article is only visible for local development.
 	 */
-	public const VISIBILITY_PRIVATE = 1;
+	public const int VISIBILITY_PRIVATE = 1;
 
 	/**
 	 * The article is only visible with a direct link.
 	 */
-	public const VISIBILITY_PROTECTED = 2;
+	public const int VISIBILITY_PROTECTED = 2;
 
 	/**
 	 * The article is public.
 	 */
-	public const VISIBILITY_PUBLIC = 3;
+	public const int VISIBILITY_PUBLIC = 3;
 
 	#[Id, Serial]
 	public int $article_id;
@@ -59,8 +55,12 @@ class Article extends ActiveRecord
 	public string $excerpt;
 	#[Character(size: 64, fixed: true)]
 	public string $hash;
+
 	#[Date]
-	private $date;
+    public DateTime $date {
+        get => $this->date ??= DateTime::none();
+        set(\DateTimeInterface|DateTime|string|null $value) => DateTimePropertySupport::adapt($value);
+    }
 
 	/**
 	 * @var self::VISIBILITY_*
@@ -79,22 +79,22 @@ class Article extends ActiveRecord
 	/**
 	 * Returns a four-digit year.
 	 */
-	protected function get_year(): int
+	public int $year
 	{
-		return $this->get_date()->year;
+		get => $this->date->year;
 	}
 
 	/**
 	 * Returns a two-digit month.
 	 */
-	protected function get_month(): string
+	public string $month
 	{
-		return $this->get_date()->format('m');
+		get => $this->date->format('m');
 	}
 
-	protected function get_safe_title(): string
+	public string $safe_title
 	{
-		return strip_tags($this->title);
+		get => strip_tags($this->title);
 	}
 
 	/**

@@ -9,12 +9,6 @@
   "extra": {
     "icanboogie": {
       "modules-path": "modules"
-    },
-    "composer-attribute-collector": {
-      "include": [
-        "src",
-        "modules"
-      ]
     }
   },
 	"replace": {
@@ -24,18 +18,18 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
 	"require": {
-		"php": ">=8.2",
+		"php": ">=8.4",
 		"erusev/parsedown": "dev-master as 1.8",
-		"icanboogie/bind-activerecord": "^6.0",
-		"icanboogie/bind-view": "^6.0",
-		"icanboogie/console": "^6.0",
-		"icanboogie/icanboogie": "^6.0",
-		"icanboogie/module": "^6.0",
-		"icanboogie/render-engine-markdown": "^6.0",
-		"olvlvl/composer-attribute-collector": "^2.0"
+		"icanboogie/bind-activerecord": "^7.0",
+		"icanboogie/bind-view": "^7.0",
+		"icanboogie/console": "^7.0",
+		"icanboogie/icanboogie": "^7.0",
+		"icanboogie/module": "^7.0",
+		"icanboogie/render-engine-markdown": "^7.0",
+		"olvlvl/composer-attribute-collector": "^2.1"
 	},
   "require-dev": {
-    "phpstan/phpstan": "^2.0"
+    "phpstan/phpstan": "^2.1"
   },
 	"autoload": {
 		"psr-4": {

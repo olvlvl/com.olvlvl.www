@@ -18,7 +18,7 @@ HOST=$(USER)@$(SERVER)
 all: vendor assets
 
 vendor:
-	@composer install
+	@docker compose run --rm app composer install
 
 #
 # App
@@ -37,14 +37,14 @@ articles:
 	@docker compose run --rm app ./icanboogie articles:sync
 
 .PHONY: for_dev
-for_dev: vendor reset
+for_dev: reset
 	@echo "Preparing for development"
 	@docker compose run --rm app composer install
 	@docker compose run --rm app composer dump-autoload
 	@docker compose run --rm app ./icanboogie cache:clear
 
 .PHONY: for_prod
-for_prod: vendor reset
+for_prod: reset
 	@echo "Preparing for production"
 	@docker compose run --rm app-production composer install --no-dev
 	@docker compose run --rm app-production composer dump-autoload -oa

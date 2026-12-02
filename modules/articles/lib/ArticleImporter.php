@@ -17,7 +17,7 @@ use function strpos;
 
 final class ArticleImporter
 {
-	private const ALLOWED_TAGS = [ 'p', 'code', 'del', 'em', 'ins', 'strong' ];
+	private const array ALLOWED_TAGS = [ 'p', 'code', 'del', 'em', 'ins', 'strong' ];
 
 	/**
 	 * Returns the hash of an article file.

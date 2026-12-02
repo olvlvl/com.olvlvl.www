@@ -83,15 +83,15 @@ final class AppendStats
 		$rows = [];
 		$total_time = 0;
 
-		foreach (EventProfiler::$calls as [$ended_at, $type, $hook, $started_at]) {
+		foreach (EventProfiler::iter_calls() as $record) {
 			$rows[] = [
-				sprintf("%08.03f", ($started_at - $zero) * 1000),
-				sprintf("%08.03f", ($ended_at - $started_at) * 1000),
-				$type,
-				CallableDisplayName::from($hook),
+				sprintf("%08.03f", ($record->time - $zero) * 1000),
+				sprintf("%08.03f", $record->duration * 1000),
+				$record->type,
+				CallableDisplayName::from($record->hook),
 			];
 
-			$total_time += $ended_at - $started_at;
+			$total_time += $record->duration;
 		}
 
 		$total_time_ms = sprintf("%.03f ms", $total_time * 1000);
@@ -108,10 +108,10 @@ final class AppendStats
 		$zero = $_SERVER['REQUEST_TIME_FLOAT'];
 		$rows = [];
 
-		foreach (EventProfiler::$unused as [$time, $type]) {
+		foreach (EventProfiler::iter_unused() as $record) {
 			$rows[] = [
-				sprintf("%08.03f", ($time - $zero) * 1000),
-				$type,
+				sprintf("%08.03f", ($record->time - $zero) * 1000),
+				$record->type,
 			];
 		}
 
@@ -150,17 +150,17 @@ final class AppendStats
 		$row_length -= 2;
 		$pattern = substr($pattern, 0, -2);
 
-		$rc = $title . PHP_EOL . str_repeat('=', $row_length) . PHP_EOL;
+		$rc = $title . PHP_EOL . str_repeat('═', $row_length) . PHP_EOL;
 
 		$rc .= sprintf($pattern, ...$header) . PHP_EOL;
-		$rc .= str_repeat('-', $row_length) . PHP_EOL;
+		$rc .= str_repeat('─', $row_length) . PHP_EOL;
 
 		foreach ($rows as $row) {
 			$rc .= sprintf($pattern, ...$row) . PHP_EOL;
 		}
 
 		if ($footer) {
-			$rc .= str_repeat('-', $row_length) . PHP_EOL;
+			$rc .= str_repeat('─', $row_length) . PHP_EOL;
 			$rc .= sprintf($pattern, ...$footer) . PHP_EOL;
 		}
 

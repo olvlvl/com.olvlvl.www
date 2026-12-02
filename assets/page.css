@@ -43,10 +43,17 @@ h1 {
 }
 
 h2, h3, h4 {
-	font-weight: bolder;
 	line-height: 1.6rem;
 	margin-top: 2.4rem;
 	margin-bottom: 0.8rem;
+}
+
+h2, h3, h4, strong, table th {
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, strong, table th, .distinct {
+    color: hsl(204, 4%, 13%);
 }
 
 h2 {
@@ -64,6 +71,24 @@ h4 {
 h2 + h3, h3 + h4 {
 	margin-top: 0;
 	padding-top: 0.8rem;
+}
+
+table {
+    table-layout: auto;
+    border-collapse: collapse;
+    font-size: .8rem;
+    margin: 1.6rem 0;
+}
+
+/**
+table thead {
+    background: #202222;
+}
+**/
+
+table td, table th {
+    border: 1px solid;
+    padding: 0 .5rem;
 }
 
 @media (max-width: 800px) {
@@ -272,10 +297,6 @@ small {
 p > small {
 	display: block;
 	line-height: 1.3334rem;
-}
-
-strong {
-	font-weight: bolder;
 }
 
 sub, sup {
@@ -556,7 +577,7 @@ Dark
 		color: hsl(38, 10%, 80%);
 	}
 
-	h1, h2, h3, h4, h5, .distinct {
+	h1, h2, h3, h4, h5, strong, table th, .distinct {
 		color: hsl(38, 10%, 90%);
 	}
 
@@ -622,7 +643,7 @@ Print
 
 @media print {
 	html {
-		font-size: inherit;
+		font-size: 11pt;
 	}
 
 	.display-only {
@@ -675,11 +696,6 @@ Print
 	*, :after, :before {
 		text-shadow: none !important;
 		box-shadow: none !important
-	}
-
-	a, a:visited {
-		color: inherit;
-		text-decoration: none;
 	}
 
 	a[href^="http"] {
